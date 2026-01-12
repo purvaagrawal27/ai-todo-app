@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Todos</title>
+</head>
+<body>
+    <h1>My Todos</h1>
+    <p>Logged in as: <strong>{{ username }}</strong> | <a href="/logout">Logout</a></p>
+    
+    <hr>
+    
+    <!-- Form to add new todo -->
+    <h2>Add New Todo</h2>
+    <form method="POST" action="/todos">
+        <input type="text" name="todo" placeholder="Enter a new todo..." required>
+        <button type="submit">Add Todo</button>
+    </form>
+    
+    <hr>
+    
+    <!-- List of todos -->
+    <h2>Your Todos</h2>
+    {% if todos %}
+    <ul>
+        {% for todo in todos %}
+        <li>
+            {% if todo.completed %}
+            <strike>{{ todo.text }}</strike> [Completed]
+            {% else %}
+            {{ todo.text }}
+            {% endif %}
+            
+            <!-- Form to toggle completion -->
+            <form method="GET" action="/toggle/{{ todo.id }}" style="display: inline;">
+                <button type="submit">
+                    {% if todo.completed %}Undo{% else %}Mark Complete{% endif %}
+                </button>
+            </form>
+            
+            <!-- Form to delete todo -->
+            <form method="GET" action="/delete/{{ todo.id }}" style="display: inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No todos yet. Add one above to get started!</p>
+    {% endif %}
+</body>
+</html>
